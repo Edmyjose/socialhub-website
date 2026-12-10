@@ -27,23 +27,22 @@
         window.__EJS_IS_OWNER__ = false;
       }
       if (window.__EJS_IS_OWNER__) {
+        window['ga-disable-G-M2HN6KK5K1'] = true;
         window.gtag = function () {};
       }
     })();
   </script>
 
-  <!-- Google Tag Manager (Skipped in Owner Mode) -->
+  <!-- Google Tag Manager Master Container (Skipped in Owner Mode; manages GA4 G-M2HN6KK5K1) -->
   <script>
     if (!window.__EJS_IS_OWNER__) {
-      var gtmScript = document.createElement('script');
-      gtmScript.async = true;
-      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K6SSJW4J';
-      document.head.appendChild(gtmScript);
-
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.gtag = gtag;
-      gtag('js', new Date());
+      window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-WMCL6VWC');
     }
   </script>
   
