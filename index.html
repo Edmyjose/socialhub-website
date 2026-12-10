@@ -2,12 +2,49 @@
 <html lang="en">
 
 <head>
-  
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6SSJW4J"></script>
+  <!-- Owner / Admin Mode Detection (Excludes owner visits from GTM & Visit Counter) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    (function () {
+      var OWNER_KEY = 'ejs_owner_mode';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var adminParam = params.get('admin');
+        if (adminParam === 'excluir' || adminParam === '1' || adminParam === 'true') {
+          localStorage.setItem(OWNER_KEY, '1');
+          params.delete('admin');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+          }
+        } else if (adminParam === '0' || adminParam === 'false') {
+          localStorage.removeItem(OWNER_KEY);
+          params.delete('admin');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+          }
+        }
+        window.__EJS_IS_OWNER__ = localStorage.getItem(OWNER_KEY) === '1';
+      } catch (e) {
+        window.__EJS_IS_OWNER__ = false;
+      }
+      if (window.__EJS_IS_OWNER__) {
+        window.gtag = function () {};
+      }
+    })();
+  </script>
+
+  <!-- Google Tag Manager (Skipped in Owner Mode) -->
+  <script>
+    if (!window.__EJS_IS_OWNER__) {
+      var gtmScript = document.createElement('script');
+      gtmScript.async = true;
+      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K6SSJW4J';
+      document.head.appendChild(gtmScript);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+    }
   </script>
   
   <meta charset="UTF-8">
@@ -2038,6 +2075,7 @@
   <!-- Scripts: Centralized translations first, then interactive logic -->
   <script src="translations.js"></script>
   <script src="app.js"></script>
+  <script src="owner-analytics.js" data-namespace="ejsstudios-hubsocial" data-site-label="HubSocial"></script>
 </body>
 
 </html>
